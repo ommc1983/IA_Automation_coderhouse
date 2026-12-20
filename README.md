@@ -61,13 +61,16 @@ Estas capturas corresponden a ejecuciones observadas en n8n:
 ### Interaccion con CHAT
 
 - [Respuesta de catálogo en el chat](images/chat_OK.png).
-- [Rechazo de una consulta técnica fuera de alcance](images/chat_ok_no_responde_java.png).
-- [Rechazo de una consulta ajena al negocio](images/chat_ok_pedido_fuera_alcance.png).
+- [Respuesta solicitud explicita vendedor](images/chat_OK_solicitud_vendedor.png).
 - [Aviso de Telegram tras solicitar un vendedor](images/solicitud_vendedor_telegram.jpeg): evidencia el resumen de la solicitud enviado al vendedor.
+- [Rechazo de una consulta técnica fuera de alcance](images/chat_ok_no_responde_java.png).
+- [Error responde de una consulta técnica fuera de alcance](images/chat_erroneo_respondio_error_java.png).
+- [Rechazo de una consulta ajena al negocio](images/chat_ok_pedido_fuera_alcance.png).
 
 ### RAG
 
 - [Carga RAG desde Drive](images/RAG_carga.png).
+- [Archivos Drive](images/archivos_drive.png).
 - [Ejecución de la rama de contingencia en n8n](images/no_rag.png): muestra la respuesta en el chat cuando la búsqueda RAG no entrega documentos.
 - [Aviso de contingencia recibido por Telegram](images/no_rag_telegram.jpeg): muestra el motivo y la consulta enviados al vendedor.
 
