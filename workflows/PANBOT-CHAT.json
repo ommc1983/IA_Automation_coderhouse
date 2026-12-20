@@ -30,7 +30,8 @@
       "position": [
         -128,
         -256
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -68,12 +69,18 @@
     },
     {
       "parameters": {
-        "memoryKey": "panaderia-demo-v1"
+        "mode": "retrieve",
+        "memoryKey": {
+          "__rl": true,
+          "value": "panaderia-demo-v1",
+          "mode": "list",
+          "cachedResultName": "panaderia-demo-v1"
+        }
       },
       "id": "15789df4-440a-45e7-ac98-e5b83e4994ca",
       "name": "Simple Vector Store (consulta)",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         336,
         160
@@ -132,6 +139,140 @@
         -368,
         48
       ]
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "memoryKey": {
+          "__rl": true,
+          "value": "panaderia-demo-v1",
+          "mode": "list",
+          "cachedResultName": "panaderia-demo-v1"
+        },
+        "prompt": "={{ $json.chatInput }}",
+        "topK": 1
+      },
+      "id": "217e1921-b581-44c5-9181-dc3333a0611e",
+      "name": "Comprobar acceso al RAG",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.2,
+      "position": [
+        -368,
+        -480
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const hasDocumentContent = (value) => {\n  if (Array.isArray(value)) return value.some(hasDocumentContent);\n  if (!value || typeof value !== 'object') return false;\n  for (const key of ['pageContent', 'text', 'content']) {\n    if (typeof value[key] === 'string' && value[key].trim()) return true;\n  }\n  return Object.values(value).some((item) => item && typeof item === 'object' && hasDocumentContent(item));\n};\nconst ragAvailable = $input.all().some(({ json }) => hasDocumentContent(json));\nconst chat = $('Chat Trigger').first().json;\nreturn [{ json: { chatInput: chat.chatInput ?? '', sessionId: chat.sessionId ?? '', ragAvailable } }];"
+      },
+      "id": "9417747d-35c0-4d81-aeac-bdf5e0a10393",
+      "name": "Validar resultado del RAG",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -128,
+        -480
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8a67db3b-e199-459b-811f-7dfc7a3335fb",
+              "leftValue": "={{ $json.ragAvailable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "41687b1f-d997-4970-81a7-bf2dd63d501b",
+      "name": "¿RAG disponible?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        96,
+        -480
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const chat = $('Chat Trigger').first().json;\nconst query = String(chat.chatInput ?? '').trim().slice(0, 1200);\nconst sessionId = String(chat.sessionId ?? 'no disponible');\nconst reason = $json.ragAvailable === false\n  ? 'La búsqueda RAG no devolvió documentos.'\n  : 'Falló el acceso al RAG o al agente.';\nconst whatsappMessage = [\n  'PANBOT requiere atención humana.',\n  `Motivo: ${reason}`,\n  `Consulta: ${query || '(sin texto)'}`,\n  `Sesión: ${sessionId}`\n].join('\\n');\nreturn [{ json: { whatsappMessage } }];"
+      },
+      "id": "3901e321-3940-4a63-bbb9-64b80fa82922",
+      "name": "Preparar derivación",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -480
+      ]
+    },
+    {
+      "parameters": {
+        "textBody": "={{ $json.whatsappMessage }}",
+        "operation": "send",
+        "phoneNumberId": "={{ $vars.PANBOT_WABA_PHONE_NUMBER_ID }}",
+        "requestOptions": {},
+        "additionalFields": {
+          "previewUrl": false
+        },
+        "recipientPhoneNumber": "={{ $vars.PANBOT_SELLER_WA_NUMBER }}"
+      },
+      "id": "1cae20ef-9ab0-4222-9391-93362c5d8a56",
+      "name": "Avisar al vendedor por WhatsApp",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -480
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { output: 'No puedo consultar ahora la información necesaria. Ya derivé tu consulta a otro vendedor para que pueda atenderte.' } }];"
+      },
+      "id": "a98f66b1-ef5f-45e8-9899-9374aa23e1bb",
+      "name": "Responder derivación confirmada",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { output: 'No puedo consultar ahora la información necesaria y no pude contactar automáticamente a un vendedor. Por favor, vuelve a intentarlo en unos minutos o comunícate directamente con la panadería.' } }];"
+      },
+      "id": "d711a283-f3f8-4358-b8c0-d3533ff75f51",
+      "name": "Responder si falla WhatsApp",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        -400
+      ]
     }
   ],
   "pinData": {},
@@ -140,7 +281,95 @@
       "main": [
         [
           {
+            "node": "Comprobar acceso al RAG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comprobar acceso al RAG": {
+      "main": [
+        [
+          {
+            "node": "Validar resultado del RAG",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar derivación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar resultado del RAG": {
+      "main": [
+        [
+          {
+            "node": "¿RAG disponible?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿RAG disponible?": {
+      "main": [
+        [
+          {
             "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar derivación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Preparar derivación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar derivación": {
+      "main": [
+        [
+          {
+            "node": "Avisar al vendedor por WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar al vendedor por WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Responder derivación confirmada",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder si falla WhatsApp",
             "type": "main",
             "index": 0
           }
@@ -185,6 +414,11 @@
         [
           {
             "node": "Simple Vector Store (consulta)",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Comprobar acceso al RAG",
             "type": "ai_embedding",
             "index": 0
           }

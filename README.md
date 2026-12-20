@@ -66,6 +66,19 @@ El modelo de chat y el de embeddings se eligieron como punto de partida por disp
 - Consulta de stock/precio: el agente debe explicar que esa información todavía no está conectada y no confirmar valores del CSV desactualizado.
 - Falla de OpenAI o de los nodos: la ejecución puede fallar; el tratamiento explícito de errores y su registro quedan pendientes de la siguiente iteración.
 
+## Control de fallos y derivación de PANBOT
+
+Los workflows [`PANBOT-RAG.json`](workflows/PANBOT-RAG.json) y [`PANBOT-CHAT.json`](workflows/PANBOT-CHAT.json) usan Simple Vector Store v1.2 y la misma clave global `panaderia-demo-v1`. Después de importar ambos cambios, ejecuta PANBOT-RAG nuevamente para cargar los documentos en esa clave compartida.
+
+PANBOT-CHAT comprueba si la búsqueda devuelve documentos antes de llamar al agente. Si no encuentra resultados, falla esa comprobación o falla el agente, envía al vendedor un WhatsApp con la consulta y el identificador de sesión. Solo confirma al usuario que la derivación se realizó cuando el envío de WhatsApp termina correctamente; si falla, le informa que no se pudo contactar automáticamente al vendedor.
+
+Configura fuera del JSON, en **Settings / Variables** de n8n:
+
+- `PANBOT_SELLER_WA_NUMBER`: número destinatario en formato internacional, solo dígitos y código de país, sin `+`.
+- `PANBOT_WABA_PHONE_NUMBER_ID`: identificador del número emisor de WhatsApp Business Cloud.
+
+La función de variables personalizadas depende del plan de n8n (Cloud Pro/Enterprise o self-hosted Business/Enterprise). Asigna también la credencial de WhatsApp Business Cloud al nodo **Avisar al vendedor por WhatsApp**. La instancia todavía necesita una cuenta y credenciales de WhatsApp Business para que se pueda verificar el envío; si no existen, el flujo mostrará al usuario el mensaje de fallo de notificación. Para mensajes iniciados por la empresa fuera de la ventana permitida, Meta puede exigir una plantilla aprobada.
+
 ## ROI y siguiente iteración
 
 No hay datos medidos de consultas, tiempos ni costos; por eso todavía no se reporta un ROI. Para calcularlo se deben medir horas manuales ahorradas y costos de n8n/modelo en el mismo período:

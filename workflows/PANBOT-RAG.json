@@ -58,13 +58,18 @@
     {
       "parameters": {
         "mode": "insert",
-        "memoryKey": "panaderia-demo-v1",
+        "memoryKey": {
+          "__rl": true,
+          "value": "panaderia-demo-v1",
+          "mode": "list",
+          "cachedResultName": "panaderia-demo-v1"
+        },
         "clearStore": true
       },
       "id": "8df4ff71-3bd3-4a41-875d-9c3c538eca6f",
       "name": "Guardar en Simple Vector Store",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         384,
         -96
