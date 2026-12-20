@@ -1,0 +1,21 @@
+sku,nombre,categoria,sabor_presentacion,descripcion
+PC001,Torta Express chocolate,Tortas,Torta Express; bizcocho chocolate,Torta de la línea Express con bizcocho sabor chocolate.
+PC002,Torta Express durazno-plátano,Tortas,Torta Express; bizcocho durazno-plátano,Torta de la línea Express con bizcocho sabor durazno y plátano.
+PC003,Torta Express amapola,Tortas,Torta Express; bizcocho amapola,Torta de la línea Express con bizcocho sabor amapola.
+PC004,Torta Express plátano,Tortas,Torta Express; bizcocho plátano,Torta de la línea Express con bizcocho sabor plátano.
+PC005,Torta Express durazno,Tortas,Torta Express; bizcocho durazno,Torta de la línea Express con bizcocho sabor durazno.
+PC006,Torta Express nuez,Tortas,Torta Express; bizcocho nuez,Torta de la línea Express con bizcocho sabor nuez.
+PC007,Cheesecake de maracuyá,Semifríos,Cheesecake maracuyá,Postre semifrío de cheesecake con sabor a maracuyá.
+PC008,Semifrío de yogurt,Semifríos,Yogurt,Postre semifrío de yogurt.
+PC009,Torta sin crema chantilly,Tortas,Pastelera,Torta de la categoría sin crema chantilly con sabor pastelera.
+PC010,Trozo de milhoja frambuesa,Trozos,Milhoja frambuesa,Porción individual de milhoja sabor frambuesa.
+PC011,Strudel,Pastelería,Strudel,Preparación de pastelería identificada como Strudel en el catálogo publicado.
+PC012,Torta milhojas lúcuma,Tortas,Milhojas lúcuma,Torta de milhojas sabor lúcuma.
+PC013,Torta milhojas frambuesa,Tortas,Milhojas frambuesa,Torta de milhojas sabor frambuesa.
+PC014,Torta bizcocho durazno,Tortas,Bizcocho durazno,Torta de bizcocho sabor durazno.
+PC015,Torta bizcocho amapola-lúcuma,Tortas,Bizcocho amapola-lúcuma,Torta de bizcocho con sabores de amapola y lúcuma.
+PC016,Torta bizcocho chocolate,Tortas,Bizcocho chocolate,Torta de bizcocho sabor chocolate.
+PC017,Torta bizcocho tres leches,Tortas,Bizcocho tres leches,Torta de bizcocho tres leches.
+PC018,Empanada camarón queso,Coctelería,Camarón queso,Empanada de coctelería con sabor a camarón y queso.
+PC019,Empanada napolitana,Coctelería,Napolitana; queso tomate y aceituna,Empanada de coctelería estilo napolitano con queso tomate y aceituna.
+PC020,Pan de Pascua,Panadería,Pan de Pascua,Producto de temporada anunciado en la categoría Pan de Pascua del sitio.

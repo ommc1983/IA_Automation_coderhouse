@@ -1,0 +1,21 @@
+sku,nombre,precio_clp,estado_precio,stock_demo_unidades,stock_es_simulado,fecha_consulta
+PC001,Torta Express chocolate,26000,Publicado en sitio,8,SI,2026-12-20
+PC002,Torta Express durazno-plátano,26000,Publicado en sitio,4,SI,2026-12-20
+PC003,Torta Express amapola,26000,Publicado en sitio,6,SI,2026-12-20
+PC004,Torta Express plátano,26000,Publicado en sitio,10,SI,2026-12-20
+PC005,Torta Express durazno,25000,Publicado en sitio,7,SI,2026-12-20
+PC006,Torta Express nuez,25000,Publicado en sitio,5,SI,2026-12-20
+PC007,Cheesecake de maracuyá,22000,Publicado en sitio,3,SI,2026-12-20
+PC008,Semifrío de yogurt,20000,Publicado en sitio,5,SI,2026-12-20
+PC009,Torta sin crema chantilly,35000,Publicado en sitio,2,SI,2026-12-20
+PC010,Trozo de milhoja frambuesa,3800,Publicado en sitio,12,SI,2026-12-20
+PC011,Strudel,11000,Publicado en sitio,4,SI,2026-12-20
+PC012,Torta milhojas lúcuma,41000,Publicado en sitio,1,SI,2026-12-20
+PC013,Torta milhojas frambuesa,41000,Publicado en sitio,2,SI,2026-12-20
+PC014,Torta bizcocho durazno,34000,Publicado en sitio,2,SI,2026-12-20
+PC015,Torta bizcocho amapola-lúcuma,36000,Publicado en sitio,3,SI,2026-12-20
+PC016,Torta bizcocho chocolate,38000,Publicado en sitio,2,SI,2026-12-20
+PC017,Torta bizcocho tres leches,36000,Publicado en sitio,3,SI,2026-12-20
+PC018,Empanada camarón queso,23000,Publicado en sitio,18,SI,2026-12-20
+PC019,Empanada napolitana,20500,Publicado en sitio,20,SI,2026-12-20
+PC020,Pan de Pascua,5000,Simulado para prueba,6,SI,2026-12-20

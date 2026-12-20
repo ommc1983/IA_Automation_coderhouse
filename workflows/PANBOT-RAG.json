@@ -14,10 +14,10 @@
     },
     {
       "parameters": {
-        "jsCode": "return [{ json: { text: `FUENTE: POL-CAMBIOS-DEMO-v1 | Guía ficticia de cambios y reclamos\nAlcance: documento de prueba; no es una política vigente ni asesoría legal y no limita derechos legales del consumidor.\nDevolución voluntaria simulada: para este escenario de prueba, un producto no perecible, sin uso y en su envase original puede solicitarse con comprobante dentro de 7 días corridos desde la compra. Estos requisitos no aplican a reclamos por fallas de calidad y no sustituyen derechos establecidos por ley.\nReembolso simulado: si una devolución voluntaria es aprobada por una persona responsable, el ejemplo menciona un máximo de 90 días corridos desde la aprobación. Este plazo es ficticio y requiere revisión legal antes de cualquier uso comercial.\nAtención: preguntar producto, problema, fecha aproximada, comprobante si lo tiene y solución esperada. No rechazar automáticamente por falta de comprobante. No prometer aprobación. Derivar a una persona responsable para revisar antecedentes y normativa vigente. Si un producto perecible presenta un problema de calidad, recomendar contactar a la panadería lo antes posible y derivar; no indicar que consuma un producto que considera inseguro.\nReglas del chatbot: la guía no reemplaza la ley ni una política real; no inventar plazos, requisitos, rechazos ni derechos; ante dudas o contradicciones, derivar.\n\nFUENTE: CAT-PANADERIA-DEMO-v1 | Descripciones ficticias del catálogo\nBerlinés: masa frita rellena de crema pastelera o manjar.\nChilenito: dos tapas de masa unidas con manjar, típicamente cubiertas con merengue.\nEmpolvado: bizcocho suave relleno con manjar y espolvoreado con azúcar flor.\nAlfajor de maicena: tapas de maicena rellenas con manjar y coco rallado.\nKuchen de manzana: kuchen de inspiración sureña preparado con manzana.\nTorta de mil hojas: capas de hojarasca rellenas con manjar.\nTorta tres leches: bizcocho húmedo preparado con mezcla de tres leches.\nHojarasca: masa delgada y crocante usada en preparaciones tradicionales chilenas.\nCalzón roto: masa dulce frita tradicional, espolvoreada con azúcar flor.\nPan de Pascua: pan dulce chileno de temporada, con frutas confitadas y frutos secos.\nNota de datos: este documento solo contiene descripciones. No contiene stock ni precios vigentes.` } }];"
+        "jsCode": "return [{ json: { text: `FUENTE: POL-CAMBIOS-DEMO-v1 | Guía ficticia de cambios y reclamos\nAlcance: documento de prueba; no es una política vigente ni asesoría legal y no limita derechos legales del consumidor.\nDevolución voluntaria simulada: para este escenario de prueba, un producto no perecible, sin uso y en su envase original puede solicitarse con comprobante dentro de 7 días corridos desde la compra. Estos requisitos no aplican a reclamos por fallas de calidad y no sustituyen derechos establecidos por ley.\nReembolso simulado: si una devolución voluntaria es aprobada por una persona responsable, el ejemplo menciona un máximo de 90 días corridos desde la aprobación. Este plazo es ficticio y requiere revisión legal antes de cualquier uso comercial.\nAtención: preguntar producto, problema, fecha aproximada, comprobante si lo tiene y solución esperada. No rechazar automáticamente por falta de comprobante. No prometer aprobación. Derivar a una persona responsable para revisar antecedentes y normativa vigente. Si un producto perecible presenta un problema de calidad, recomendar contactar a la panadería lo antes posible y derivar; no indicar que consuma un producto que considera inseguro.\nReglas del chatbot: la guía no reemplaza la ley ni una política real; no inventar plazos, requisitos, rechazos ni derechos; ante dudas o contradicciones, derivar.` } }];"
       },
       "id": "5e2c7c8a-6dc5-4d5c-b9d2-0a0b1ca2ac20",
-      "name": "Documentos demo (política y catálogo)",
+      "name": "Política ficticia de cambios",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -29,6 +29,7 @@
       "parameters": {
         "jsonMode": "expressionData",
         "jsonData": "={{ $json.text }}",
+        "textSplittingMode": "custom",
         "options": {}
       },
       "id": "f04d8ecd-09ce-498a-a0fd-61b3dc815683",
@@ -36,8 +37,8 @@
       "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
       "typeVersion": 1,
       "position": [
-        144,
-        32
+        1376,
+        112
       ]
     },
     {
@@ -51,8 +52,8 @@
       "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
       "typeVersion": 1,
       "position": [
-        144,
-        160
+        1376,
+        288
       ]
     },
     {
@@ -71,7 +72,7 @@
       "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
       "typeVersion": 1.2,
       "position": [
-        384,
+        1220,
         -96
       ]
     },
@@ -85,8 +86,8 @@
       "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
       "typeVersion": 1,
       "position": [
-        416,
-        128
+        1080,
+        144
       ],
       "credentials": {
         "openAiApi": {
@@ -94,6 +95,240 @@
           "name": "OpenAI account"
         }
       }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "operation": "search",
+        "authentication": "oAuth2",
+        "searchMethod": "name",
+        "queryString": "catalogo_pasteleria_panaderia.csv",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "1It2AjVqVAj4SlTBPMTwUCgUwsglqQAbC",
+            "cachedResultName": "Fuentes PANBOT"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {
+          "fields": [
+            "id",
+            "name"
+          ]
+        }
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000001",
+      "name": "Buscar catálogo en Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -288,
+        -360
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "download",
+        "authentication": "oAuth2",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        },
+        "fileName": "={{ $json.name }}"
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000002",
+      "name": "Descargar catálogo",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -64,
+        -360
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "delimiter": ",",
+          "encoding": "utf-8",
+          "enableBOM": true,
+          "headerRow": true,
+          "includeEmptyCells": true,
+          "maxRowCount": -1,
+          "readAsString": true,
+          "skipRecordsWithErrors": {
+            "value": {
+              "enabled": false,
+              "maxSkippedRecords": 0
+            }
+          }
+        }
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000003",
+      "name": "Extraer filas del catálogo",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        -360
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "operation": "search",
+        "authentication": "oAuth2",
+        "searchMethod": "name",
+        "queryString": "stock_precios_demo.csv",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "1It2AjVqVAj4SlTBPMTwUCgUwsglqQAbC",
+            "cachedResultName": "Fuentes PANBOT"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {
+          "fields": [
+            "id",
+            "name"
+          ]
+        }
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000004",
+      "name": "Buscar stock y precios en Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -288,
+        168
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "download",
+        "authentication": "oAuth2",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        },
+        "fileName": "={{ $json.name }}"
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000005",
+      "name": "Descargar stock y precios",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -64,
+        168
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "delimiter": ",",
+          "encoding": "utf-8",
+          "enableBOM": true,
+          "headerRow": true,
+          "includeEmptyCells": true,
+          "maxRowCount": -1,
+          "readAsString": true,
+          "skipRecordsWithErrors": {
+            "value": {
+              "enabled": false,
+              "maxSkippedRecords": 0
+            }
+          }
+        }
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000006",
+      "name": "Extraer filas de stock y precios",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        168
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000007",
+      "name": "Unir filas de CSV",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        384,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows = $input.all();\nif (rows.length === 0) {\n  throw new Error('No se encontraron filas CSV en Google Drive.');\n}\n\nreturn rows.map(({ json: row }) => {\n  for (const key of ['sku', 'nombre']) {\n    if (row[key] === undefined || String(row[key]).trim() === '') {\n      throw new Error(`Fila CSV sin el campo obligatorio \"${key}\".`);\n    }\n  }\n\n  const isStockRow = ['precio_clp', 'estado_precio', 'stock_demo_unidades', 'stock_es_simulado']\n    .every((key) => Object.prototype.hasOwnProperty.call(row, key));\n  const sku = String(row.sku).trim();\n  const name = String(row.nombre).trim();\n  let text;\n\n  if (isStockRow) {\n    const price = String(row.precio_clp ?? '').trim() || 'no informado';\n    const priceStatus = String(row.estado_precio ?? '').trim() || 'sin estado informado';\n    const stock = String(row.stock_demo_unidades ?? '').trim() || 'no informado';\n    const simulated = String(row.stock_es_simulado ?? '').trim().toUpperCase() === 'SI';\n    const stockLabel = simulated\n      ? 'Stock de demostración simulado; no representa disponibilidad real.'\n      : 'Stock sin confirmación de vigencia.';\n    text = `FUENTE: stock_precios_demo.csv | Registro de demostración\nSKU: ${sku}\nProducto: ${name}\nPrecio: ${price} CLP\nEstado del precio: ${priceStatus}\nStock: ${stock} unidades. ${stockLabel}`;\n  } else {\n    for (const key of ['categoria', 'sabor_presentacion', 'descripcion']) {\n      if (row[key] === undefined) {\n        throw new Error(`El catálogo no contiene la columna esperada \"${key}\".`);\n      }\n    }\n    text = `FUENTE: catalogo_pasteleria_panaderia.csv\nSKU: ${sku}\nProducto: ${name}\nCategoría: ${String(row.categoria).trim()}\nSabor o presentación: ${String(row.sabor_presentacion).trim()}\nDescripción: ${String(row.descripcion).trim()}`;\n  }\n\n  return { json: { text } };\n});"
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000008",
+      "name": "Convertir filas en documentos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000009",
+      "name": "Combinar documentos antes de insertar",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        832,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const texts = $input.all()\n  .map(({ json }) => String(json.text ?? '').trim())\n  .filter(Boolean);\n\nif (texts.length === 0) {\n  throw new Error('La ingesta no recibió documentos para indexar.');\n}\n\nreturn [{ json: { text: texts.join('\\n\\n---\\n\\n') } }];"
+      },
+      "id": "a1000001-4f2e-4d70-9b01-000000000010",
+      "name": "Preparar texto para ingesta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1056,
+        -96
+      ]
     }
   ],
   "pinData": {},
@@ -102,18 +337,17 @@
       "main": [
         [
           {
-            "node": "Documentos demo (política y catálogo)",
+            "node": "Política ficticia de cambios",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Documentos demo (política y catálogo)": {
-      "main": [
-        [
+          },
           {
-            "node": "Guardar en Simple Vector Store",
+            "node": "Buscar catálogo en Drive",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Buscar stock y precios en Drive",
             "type": "main",
             "index": 0
           }
@@ -148,6 +382,127 @@
           {
             "node": "Guardar en Simple Vector Store",
             "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Política ficticia de cambios": {
+      "main": [
+        [
+          {
+            "node": "Combinar documentos antes de insertar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar catálogo en Drive": {
+      "main": [
+        [
+          {
+            "node": "Descargar catálogo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar catálogo": {
+      "main": [
+        [
+          {
+            "node": "Extraer filas del catálogo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer filas del catálogo": {
+      "main": [
+        [
+          {
+            "node": "Unir filas de CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar stock y precios en Drive": {
+      "main": [
+        [
+          {
+            "node": "Descargar stock y precios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar stock y precios": {
+      "main": [
+        [
+          {
+            "node": "Extraer filas de stock y precios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer filas de stock y precios": {
+      "main": [
+        [
+          {
+            "node": "Unir filas de CSV",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Unir filas de CSV": {
+      "main": [
+        [
+          {
+            "node": "Convertir filas en documentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convertir filas en documentos": {
+      "main": [
+        [
+          {
+            "node": "Combinar documentos antes de insertar",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combinar documentos antes de insertar": {
+      "main": [
+        [
+          {
+            "node": "Preparar texto para ingesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar texto para ingesta": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Simple Vector Store",
+            "type": "main",
             "index": 0
           }
         ]
