@@ -1,0 +1,11 @@
+fecha,producto_id,stock,precio_clp,unidad
+2026-12-19,berlin,18,1500,unidad
+2026-12-19,chilenito,24,1200,unidad
+2026-12-19,empolvado,16,1300,unidad
+2026-12-19,alfajor_maicena,30,1000,unidad
+2026-12-19,kuchen_manzana,5,16000,unidad (entero)
+2026-12-19,torta_mil_hojas,3,24000,unidad (entera)
+2026-12-19,torta_tres_leches,2,28000,unidad (entera)
+2026-12-19,hojarasca,20,900,unidad
+2026-12-19,calzon_roto,22,1000,unidad
+2026-12-19,pan_de_pascua,8,8500,unidad (500 g)

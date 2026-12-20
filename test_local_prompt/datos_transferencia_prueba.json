@@ -1,0 +1,10 @@
+{
+  "proposito": "Prueba local del chatbot; no usar para recibir ni realizar pagos.",
+  "es_ficticia": true,
+  "banco": "Banco Demo Chile (institución ficticia)",
+  "tipo_cuenta": "Cuenta vista de prueba",
+  "titular": "Pastelería de Prueba SpA (ficticia)",
+  "rut": "00.000.000-0 (ficticio)",
+  "numero_cuenta": "000000000 (ficticio)",
+  "correo": "pagos@example.invalid"
+}

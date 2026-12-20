@@ -1,0 +1,24 @@
+{
+  "titulo": "Guía de cambios y reclamos (ejemplo para pruebas)",
+  "alcance": "Documento ficticio para probar el RAG. Las condiciones comerciales siguientes son solo un escenario de prueba; no son una política vigente ni asesoría legal y no limitan derechos legales del consumidor.",
+  "condiciones_comerciales_simuladas": {
+    "elegibilidad": "Para este escenario de prueba, una devolución voluntaria puede solicitarse para productos no perecibles, sin uso y en su envase original, presentando comprobante de compra. Estos requisitos ficticios no aplican a reclamos por fallas de calidad ni sustituyen derechos establecidos por ley.",
+    "plazo_solicitud": "Escenario de prueba: solicitar la devolución voluntaria dentro de los 7 días corridos desde la compra.",
+    "plazo_reembolso": "Escenario de prueba: si la devolución es aprobada, el dinero se reembolsaría dentro de un plazo máximo de 90 días corridos desde la aprobación. Este plazo es ficticio y debe ser revisado legalmente antes de cualquier uso comercial real.",
+    "canal": "La solicitud se registra con una persona responsable de la panadería, quien confirma recepción y revisión; el chatbot no aprueba ni rechaza devoluciones."
+  },
+  "pasos_de_atencion": [
+    "Pregunta qué producto compró y cuál es el problema.",
+    "Solicita la fecha aproximada y el comprobante si lo tiene; si no lo tiene, deriva a una persona para revisar alternativas de verificación.",
+    "Pide una descripción clara del problema. Solicita fotos solo si ayudan a entenderlo; no pidas información personal que no sea necesaria.",
+    "Pregunta qué solución espera el cliente, sin prometer que será aprobada.",
+    "Deriva el caso a una persona responsable para revisar los antecedentes y la normativa chilena vigente antes de decidir.",
+    "Explica los pasos y el estado del caso con claridad; no inventes plazos, requisitos, rechazos ni derechos."
+  ],
+  "productos_perecibles": "Si el producto presenta un problema de calidad, recomienda contactar a la panadería lo antes posible y deriva el caso. No instruyas al cliente a consumir un producto que considera inseguro.",
+  "reglas_para_el_chatbot": [
+    "No rechaces automáticamente una solicitud por falta de un documento.",
+    "No afirmes que esta guía ficticia sustituye la ley o una política comercial real.",
+    "Si hay dudas o contradicciones, deriva a una persona."
+  ]
+}

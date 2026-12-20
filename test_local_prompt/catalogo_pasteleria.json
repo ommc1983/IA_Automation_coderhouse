@@ -1,0 +1,72 @@
+[
+  {
+    "id": "berlin",
+    "nombre": "Berlinés",
+    "categoria": "masa dulce frita",
+    "descripcion": "Masa frita rellena de crema pastelera o manjar.",
+    "alias": ["berlines", "berlín", "berlin", "berlines rellenos", "berlin de crema", "berlin de manjar"]
+  },
+  {
+    "id": "chilenito",
+    "nombre": "Chilenito",
+    "categoria": "galleta rellena",
+    "descripcion": "Dos tapas de masa unidas con manjar, típicamente cubiertas con merengue.",
+    "alias": ["chilenitos", "dulce chileno", "dulces chilenos"]
+  },
+  {
+    "id": "empolvado",
+    "nombre": "Empolvado",
+    "categoria": "bizcocho relleno",
+    "descripcion": "Bizcocho suave relleno con manjar y espolvoreado con azúcar flor.",
+    "alias": ["empolvados", "empolvadito", "empolvaditos"]
+  },
+  {
+    "id": "alfajor_maicena",
+    "nombre": "Alfajor de maicena",
+    "categoria": "galleta rellena",
+    "descripcion": "Tapas de maicena rellenas con manjar y coco rallado.",
+    "alias": ["alfajores de maicena", "alfajor maicena", "alfajorcitos de maicena"]
+  },
+  {
+    "id": "kuchen_manzana",
+    "nombre": "Kuchen de manzana",
+    "categoria": "kuchen",
+    "descripcion": "Kuchen de inspiración sureña preparado con manzana.",
+    "alias": ["kuchen manzana", "kuchen de manzanas", "tarta de manzana", "pastel de manzana"]
+  },
+  {
+    "id": "torta_mil_hojas",
+    "nombre": "Torta de mil hojas",
+    "categoria": "torta",
+    "descripcion": "Capas de hojarasca rellenas con manjar.",
+    "alias": ["mil hojas", "torta mil hojas", "milhojas", "torta milhojas"]
+  },
+  {
+    "id": "torta_tres_leches",
+    "nombre": "Torta tres leches",
+    "categoria": "torta",
+    "descripcion": "Bizcocho húmedo preparado con mezcla de tres leches.",
+    "alias": ["tres leches", "torta de tres leches", "bizcocho tres leches"]
+  },
+  {
+    "id": "hojarasca",
+    "nombre": "Hojarasca",
+    "categoria": "masa dulce",
+    "descripcion": "Masa delgada y crocante usada en preparaciones tradicionales chilenas.",
+    "alias": ["hojarascas", "masa de hojarasca"]
+  },
+  {
+    "id": "calzon_roto",
+    "nombre": "Calzón roto",
+    "categoria": "masa dulce frita",
+    "descripcion": "Masa dulce frita tradicional, espolvoreada con azúcar flor.",
+    "alias": ["calzones rotos", "calzon roto", "calzones"]
+  },
+  {
+    "id": "pan_de_pascua",
+    "nombre": "Pan de Pascua",
+    "categoria": "pan dulce",
+    "descripcion": "Pan dulce chileno de temporada, con frutas confitadas y frutos secos.",
+    "alias": ["pan de pascua chileno", "pascua", "pan navideno", "pan navideño"]
+  }
+]

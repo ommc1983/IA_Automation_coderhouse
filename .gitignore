@@ -1,0 +1,45 @@
+# Variables de entorno: claves API, contraseñas y tokens
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Archivos habituales de credenciales y secretos
+secrets/
+secret/
+credentials/
+credential/
+**/secrets.*
+**/secret.*
+**/credentials.*
+**/credential.*
+**/service-account*.json
+**/*service_account*.json
+
+# Claves privadas y certificados
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+
+# Configuración local de proveedores cloud
+.aws/
+.azure/
+.gcloud/
+
+# Entornos y archivos generados por Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Archivos de sistema y editor
+.DS_Store
+.vscode/
+.idea/
+
+# Transcripciones locales que podrían contener datos de clientes
+# **/pruebas/
