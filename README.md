@@ -58,12 +58,24 @@ Ambos CSV se incluyen en la ingesta RAG. Aunque el índice pueda devolver valore
 
 Estas capturas corresponden a ejecuciones observadas en n8n:
 
-- [Carga RAG desde Drive](images/RAG_carga.png).
+### Interaccion con CHAT
+
 - [Respuesta de catálogo en el chat](images/chat_OK.png).
 - [Rechazo de una consulta técnica fuera de alcance](images/chat_ok_no_responde_java.png).
 - [Rechazo de una consulta ajena al negocio](images/chat_ok_pedido_fuera_alcance.png).
+- [Aviso de Telegram tras solicitar un vendedor](images/solicitud_vendedor_telegram.jpeg): evidencia el resumen de la solicitud enviado al vendedor.
 
-La evidencia de Telegram no se incluye aquí porque sus capturas muestran identificadores personales. Antes de entregar, verifica nuevamente la derivación consentida y la rama de fallo de Telegram, y agrega capturas anonimizadas.
+### RAG
+
+- [Carga RAG desde Drive](images/RAG_carga.png).
+- [Ejecución de la rama de contingencia en n8n](images/no_rag.png): muestra la respuesta en el chat cuando la búsqueda RAG no entrega documentos.
+- [Aviso de contingencia recibido por Telegram](images/no_rag_telegram.jpeg): muestra el motivo y la consulta enviados al vendedor.
+
+Estas capturas documentan la ejecución observada de la rama de contingencia; no representan una consulta RAG con resultados.
+
+### Uso API OPENAI
+
+- [Panel de uso de OpenAI](images/uso_open_AI.png): contexto del uso de la plataforma durante las pruebas; sus métricas son generales y no deben interpretarse como costo atribuible a una conversación de PANBOT ni como cálculo de ROI.
 
 | Caso | Resultado esperado |
 | --- | --- |
