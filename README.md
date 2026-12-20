@@ -89,11 +89,42 @@ Estas capturas documentan la ejecución observada de la rama de contingencia; no
 | Consulta de programación o error técnico | Rechazarla brevemente, sin resolverla ni derivarla. |
 | Fallo técnico de RAG/agente o fallo de Telegram | No afirmar éxito; informar el resultado de la contingencia correspondiente. |
 
-El ROI todavía no está medido. Para calcularlo hay que registrar volumen de consultas, tiempo manual ahorrado y costos de n8n/modelo en el mismo período. La fórmula prevista es:
+### Escenario preliminar con boletas reales
 
-`ROI (%) = (beneficio monetario - costo total) / costo total × 100`
+Con los datos entregados por el negocio y suponiendo que PANBOT pudiera atender el 15% de las boletas, el volumen potencial sería:
 
-No se deben presentar supuestos o datos simulados como resultados medidos.
+Usando un ticket promedio informado de **$4.000 CLP**, el valor bruto asociado a ese volumen potencial se estima así:
+
+| Mes | Boletas registradas | 15% potencialmente atendidas | Valor bruto estimado |
+| --- | ---: | ---: | ---: |
+| Septiembre 2026 | 1.571 | 235,65 (aprox. 236) | $942.600 CLP |
+| Octubre 2026 | 1.530 | 229,5 (aprox. 230) | $918.000 CLP |
+| Noviembre 2026 | 1.612 | 241,8 (aprox. 242) | $967.200 CLP |
+| **Total del período** | **4.713** | **706,95 (aprox. 707)** | **$2.827.800 CLP** |
+| **Promedio mensual** | **1.571** | **235,65 (aprox. 236)** | **$942.600 CLP** |
+
+`Valor bruto estimado = boletas registradas × 15% × $4.000 CLP`
+
+Este valor representa boletas que PANBOT podría atender bajo el supuesto del 15%; **no son ventas incrementales ni beneficio atribuible al asistente**. Las fracciones son valores esperados, no una cantidad literal de boletas.
+
+#### Costos considerados
+
+| Servicio | Costo mensual considerado |
+| --- | --- |
+| n8n Cloud/App | **USD $20**, valor informado para este escenario. Para compararlo con ventas en CLP, convertir al tipo de cambio del mes. |
+| WhatsApp Business Platform (Meta) | **Sin tarifa mensual fija de Meta**. El cobro es variable por mensaje de empresa entregado, según mercado y categoría. Las respuestas de servicio a mensajes iniciados por clientes no tienen cargo de Meta según la [página oficial de precios](https://developers.facebook.com/docs/whatsapp/pricing/) consultada el 20-12-2026. Un proveedor/BSP puede agregar cargos propios. |
+| OpenAI API | Variable por consumo; falta medir el uso mensual atribuible a PANBOT. El panel general no sirve como costo específico del asistente. |
+| Operación y mantenimiento | Pendiente de estimar, si corresponde. |
+
+Así, el costo mensual en CLP debe calcularse como: `USD $20 × tipo de cambio + cargos de WhatsApp/BSP + consumo de OpenAI de PANBOT + operación`.
+
+Todavía no se puede confirmar un porcentaje de ROI ni asegurar que se alcanzará el 15%. El valor bruto de $942.600 CLP mensuales solo se convertiría en beneficio si esas ventas fueran realmente incrementales; para estimarlo faltan el margen de contribución y la proporción de ventas que no habrían ocurrido sin PANBOT. También puede sumarse ahorro laboral medido, sin contar dos veces el mismo beneficio.
+
+La fórmula prevista es:
+
+`ROI (%) = (beneficio incremental + ahorro laboral verificable - costo total) / costo total × 100`
+
+El punto de equilibrio se alcanza cuando el margen de contribución de las ventas incrementales más el ahorro laboral verificable cubren el costo mensual total. Este escenario es hipotético; no representa un ROI medido ni una garantía de conversión.
 
 ## System prompt vigente
 
