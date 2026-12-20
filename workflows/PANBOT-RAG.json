@@ -1,0 +1,164 @@
+{
+  "name": "PANBOT-RAG",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9c2422dd-2033-468b-83be-e8e1f345daaa",
+      "name": "Ejecutar ingesta manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { text: `FUENTE: POL-CAMBIOS-DEMO-v1 | Guía ficticia de cambios y reclamos\nAlcance: documento de prueba; no es una política vigente ni asesoría legal y no limita derechos legales del consumidor.\nDevolución voluntaria simulada: para este escenario de prueba, un producto no perecible, sin uso y en su envase original puede solicitarse con comprobante dentro de 7 días corridos desde la compra. Estos requisitos no aplican a reclamos por fallas de calidad y no sustituyen derechos establecidos por ley.\nReembolso simulado: si una devolución voluntaria es aprobada por una persona responsable, el ejemplo menciona un máximo de 90 días corridos desde la aprobación. Este plazo es ficticio y requiere revisión legal antes de cualquier uso comercial.\nAtención: preguntar producto, problema, fecha aproximada, comprobante si lo tiene y solución esperada. No rechazar automáticamente por falta de comprobante. No prometer aprobación. Derivar a una persona responsable para revisar antecedentes y normativa vigente. Si un producto perecible presenta un problema de calidad, recomendar contactar a la panadería lo antes posible y derivar; no indicar que consuma un producto que considera inseguro.\nReglas del chatbot: la guía no reemplaza la ley ni una política real; no inventar plazos, requisitos, rechazos ni derechos; ante dudas o contradicciones, derivar.\n\nFUENTE: CAT-PANADERIA-DEMO-v1 | Descripciones ficticias del catálogo\nBerlinés: masa frita rellena de crema pastelera o manjar.\nChilenito: dos tapas de masa unidas con manjar, típicamente cubiertas con merengue.\nEmpolvado: bizcocho suave relleno con manjar y espolvoreado con azúcar flor.\nAlfajor de maicena: tapas de maicena rellenas con manjar y coco rallado.\nKuchen de manzana: kuchen de inspiración sureña preparado con manzana.\nTorta de mil hojas: capas de hojarasca rellenas con manjar.\nTorta tres leches: bizcocho húmedo preparado con mezcla de tres leches.\nHojarasca: masa delgada y crocante usada en preparaciones tradicionales chilenas.\nCalzón roto: masa dulce frita tradicional, espolvoreada con azúcar flor.\nPan de Pascua: pan dulce chileno de temporada, con frutas confitadas y frutos secos.\nNota de datos: este documento solo contiene descripciones. No contiene stock ni precios vigentes.` } }];"
+      },
+      "id": "5e2c7c8a-6dc5-4d5c-b9d2-0a0b1ca2ac20",
+      "name": "Documentos demo (política y catálogo)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -288,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "options": {}
+      },
+      "id": "f04d8ecd-09ce-498a-a0fd-61b3dc815683",
+      "name": "Cargar documentos",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        144,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 800,
+        "chunkOverlap": 100,
+        "options": {}
+      },
+      "id": "f1a17da7-7f7e-48b1-b1eb-49470d0f42b9",
+      "name": "Fragmentar documentos",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        144,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": "panaderia-demo-v1",
+        "clearStore": true
+      },
+      "id": "8df4ff71-3bd3-4a41-875d-9c3c538eca6f",
+      "name": "Guardar en Simple Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1,
+      "position": [
+        384,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {}
+      },
+      "id": "3dca86d7-09f3-4a7c-a56b-d8041141c2ee",
+      "name": "OpenAI Embeddings",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1,
+      "position": [
+        416,
+        128
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "OW8IXxkHVp2XOc6w",
+          "name": "OpenAI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ejecutar ingesta manualmente": {
+      "main": [
+        [
+          {
+            "node": "Documentos demo (política y catálogo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Documentos demo (política y catálogo)": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Simple Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargar documentos": {
+      "ai_document": [
+        [
+          {
+            "node": "Guardar en Simple Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fragmentar documentos": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Cargar documentos",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Guardar en Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "03651e6d-aed8-4c4e-bae3-55f1b5a22da7",
+  "meta": {
+    "instanceId": "e178867923bc61f1da0b67d80e95d1023f85606fe5584d56300f7a0deb6aa38a"
+  },
+  "nodeGroups": [],
+  "id": "eGf0G9lq1IFpTFy9",
+  "tags": []
+}
